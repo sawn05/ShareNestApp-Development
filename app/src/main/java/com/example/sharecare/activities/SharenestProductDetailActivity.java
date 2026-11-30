@@ -1,7 +1,6 @@
 package com.example.sharecare.activities;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -14,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.bumptech.glide.Glide;
@@ -133,7 +133,8 @@ public class SharenestProductDetailActivity extends AppCompatActivity {
         boolean availableNow = !isDeleted && "AVAILABLE".equalsIgnoreCase(status)
                 && quantityAvailable > 0;
         txtProductStatus.setText(availableNow ? "● Còn khả dụng" : "● Không khả dụng");
-        txtProductStatus.setTextColor(Color.parseColor(availableNow ? "#247B53" : "#9B4A3D"));
+        txtProductStatus.setTextColor(ContextCompat.getColor(this,
+                availableNow ? R.color.green_dark : R.color.danger_red));
         FirebaseUser user = auth.getCurrentUser();
         boolean ownProduct = user != null && user.getUid().equals(ownerId);
         btnRequest.setEnabled(availableNow && !ownProduct && !requestInProgress);
@@ -172,7 +173,7 @@ public class SharenestProductDetailActivity extends AppCompatActivity {
             params.setMargins(0, 0, dp(8), 0);
             thumb.setLayoutParams(params);
             thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            thumb.setBackgroundColor(Color.parseColor("#F1F4F2"));
+            thumb.setBackgroundColor(ContextCompat.getColor(this, R.color.chip_neutral_bg));
             thumb.setPadding(dp(2), dp(2), dp(2), dp(2));
             Glide.with(this).load(imageUrls.get(i)).into(thumb);
             thumb.setOnClickListener(v -> selectImage(index));

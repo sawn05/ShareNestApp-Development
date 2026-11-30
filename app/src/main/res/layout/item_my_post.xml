@@ -2,6 +2,7 @@
 
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
@@ -40,7 +41,7 @@
                 android:text="Bàn học gỗ"
                 android:textStyle="bold"
                 android:textSize="15sp"
-                android:textColor="#25352D"
+                android:textColor="@color/text_primary"
                 android:maxLines="2"
                 android:ellipsize="end" />
 
@@ -51,7 +52,7 @@
                 android:layout_marginTop="8dp"
                 android:text="● Còn khả dụng"
                 android:textSize="12sp"
-                android:textColor="#177D53" />
+                android:textColor="@color/green" />
 
             <TextView
                 android:id="@+id/postDate"
@@ -60,7 +61,7 @@
                 android:layout_marginTop="6dp"
                 android:text="Đăng ngày 08/11/2026 lúc 01:27"
                 android:textSize="11sp"
-                android:textColor="#7B8983"
+                android:textColor="@color/text_secondary"
                 android:maxLines="2" />
 
         </LinearLayout>
@@ -80,7 +81,8 @@
             android:layout_height="16dp"
             android:src="@drawable/posts_info"
             android:scaleType="fitCenter"
-            android:contentDescription="Thông tin trạng thái" />
+            android:contentDescription="Thông tin trạng thái"
+            app:tint="@color/text_secondary" />
 
         <TextView
             android:id="@+id/postNote"
@@ -89,7 +91,7 @@
             android:layout_weight="1"
             android:layout_marginStart="6dp"
             android:text="Vật phẩm đang chờ người nhận"
-            android:textColor="#718079"
+            android:textColor="@color/text_secondary"
             android:textSize="12sp" />
 
     </LinearLayout>
@@ -119,7 +121,8 @@
                 android:layout_height="18dp"
                 android:src="@drawable/posts_edit"
                 android:scaleType="fitCenter"
-                android:contentDescription="Chỉnh sửa" />
+                android:contentDescription="Chỉnh sửa"
+                app:tint="@color/green" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -128,7 +131,7 @@
                 android:text="Chỉnh sửa"
                 android:textStyle="bold"
                 android:textSize="12sp"
-                android:textColor="#157A4E"
+                android:textColor="@color/green"
                 android:includeFontPadding="false" />
 
         </LinearLayout>
@@ -152,7 +155,8 @@
                 android:layout_height="18dp"
                 android:src="@drawable/posts_trash"
                 android:scaleType="fitCenter"
-                android:contentDescription="Xóa" />
+                android:contentDescription="Xóa"
+                app:tint="@color/danger_red" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -161,7 +165,7 @@
                 android:text="Xóa"
                 android:textStyle="bold"
                 android:textSize="12sp"
-                android:textColor="#C43C3C"
+                android:textColor="@color/danger_red"
                 android:includeFontPadding="false" />
 
         </LinearLayout>
@@ -185,7 +189,8 @@
                 android:layout_height="18dp"
                 android:src="@drawable/ic_check"
                 android:scaleType="fitCenter"
-                android:contentDescription="Đã nhận" />
+                android:contentDescription="Đã nhận"
+                app:tint="@color/green" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -194,7 +199,7 @@
                 android:text="Đã nhận"
                 android:textStyle="bold"
                 android:textSize="12sp"
-                android:textColor="#157A4E"
+                android:textColor="@color/green"
                 android:includeFontPadding="false" />
 
         </LinearLayout>

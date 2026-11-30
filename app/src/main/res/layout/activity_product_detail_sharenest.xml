@@ -5,13 +5,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FFFFFF">
+    android:background="@color/surface">
 
     <!-- HEADER -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="#247B53"
+        android:background="@color/header_bg"
         android:gravity="center_vertical"
         android:paddingHorizontal="16dp">
 
@@ -21,7 +21,7 @@
             android:layout_height="40dp"
             android:padding="9dp"
             android:src="@drawable/back"
-            app:tint="#FFFFFF"
+            app:tint="@color/white"
             android:contentDescription="Quay lại"
             android:clickable="true"
             android:focusable="true"/>
@@ -32,7 +32,7 @@
             android:layout_weight="1"
             android:layout_marginStart="4dp"
             android:text="Chi tiết vật phẩm"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="19sp"
             android:textStyle="bold"/>
 
@@ -62,7 +62,7 @@
                     android:id="@+id/imgProductMain"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="#F2F2F2"
+                    android:background="@color/chip_neutral_bg"
                     android:scaleType="centerCrop"
                     android:contentDescription="Ảnh vật phẩm"/>
 
@@ -72,11 +72,11 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="bottom|end"
                     android:layout_margin="10dp"
-                    android:background="#99000000"
+                    android:background="@color/overlay_scrim"
                     android:paddingHorizontal="12dp"
                     android:paddingVertical="6dp"
                     android:text="1/1"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/white"
                     android:textSize="12sp"/>
             </FrameLayout>
 
@@ -101,7 +101,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Tên vật phẩm"
-                android:textColor="#202820"
+                android:textColor="@color/text_primary"
                 android:textStyle="bold"
                 android:textSize="21sp"/>
 
@@ -111,11 +111,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="#E4F4EA"
+                android:background="@color/chip_accepted_bg"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="5dp"
                 android:text="Còn khả dụng"
-                android:textColor="#247B53"
+                android:textColor="@color/green_dark"
                 android:textSize="12sp"/>
 
             <!-- ĐỊA CHỈ -->
@@ -139,7 +139,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="6dp"
                     android:text="Địa chỉ vật phẩm"
-                    android:textColor="#777777"
+                    android:textColor="@color/text_secondary"
                     android:textSize="13sp"/>
             </LinearLayout>
 
@@ -148,7 +148,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="72dp"
                 android:layout_marginTop="18dp"
-                android:background="#F5F7F6"
+                android:background="@color/page_bg"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="12dp">
@@ -157,10 +157,10 @@
                     android:id="@+id/txtOwnerAvatar"
                     android:layout_width="42dp"
                     android:layout_height="42dp"
-                    android:background="#E0F0E6"
+                    android:background="@color/brand_green_light"
                     android:gravity="center"
                     android:text="U"
-                    android:textColor="#247B53"
+                    android:textColor="@color/green_dark"
                     android:textSize="14sp"
                     android:textStyle="bold"/>
 
@@ -174,7 +174,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Người chia sẻ"
-                        android:textColor="#888888"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"/>
 
                     <TextView
@@ -182,7 +182,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Đang tải..."
-                        android:textColor="#222222"
+                        android:textColor="@color/text_primary"
                         android:textStyle="bold"
                         android:textSize="14sp"/>
                 </LinearLayout>
@@ -194,7 +194,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:text="Mô tả"
-                android:textColor="#222222"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold"/>
 
@@ -204,7 +204,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Đang tải mô tả..."
-                android:textColor="#777777"
+                android:textColor="@color/text_secondary"
                 android:textSize="14sp"
                 android:lineSpacingExtra="4dp"/>
 
@@ -228,7 +228,7 @@
                         android:layout_height="wrap_content"
                         android:text="Danh mục"
                         android:textSize="13sp"
-                        android:textColor="#888888"/>
+                        android:textColor="@color/text_secondary"/>
 
                     <TextView
                         android:id="@+id/txtCategory"
@@ -237,7 +237,7 @@
                         android:layout_weight="1"
                         android:text="—"
                         android:textSize="13sp"
-                        android:textColor="#222222"/>
+                        android:textColor="@color/text_primary"/>
                 </LinearLayout>
 
                 <!-- SỐ LƯỢNG -->
@@ -252,7 +252,7 @@
                         android:layout_height="wrap_content"
                         android:text="Số lượng"
                         android:textSize="13sp"
-                        android:textColor="#888888"/>
+                        android:textColor="@color/text_secondary"/>
 
                     <TextView
                         android:id="@+id/txtQuantity"
@@ -261,7 +261,7 @@
                         android:layout_weight="1"
                         android:text="—"
                         android:textSize="13sp"
-                        android:textColor="#222222"/>
+                        android:textColor="@color/text_primary"/>
                 </LinearLayout>
 
                 <!-- TÌNH TRẠNG -->
@@ -276,7 +276,7 @@
                         android:layout_height="wrap_content"
                         android:text="Tình trạng"
                         android:textSize="13sp"
-                        android:textColor="#888888"/>
+                        android:textColor="@color/text_secondary"/>
 
                     <TextView
                         android:id="@+id/txtCondition"
@@ -285,7 +285,7 @@
                         android:layout_weight="1"
                         android:text="—"
                         android:textSize="13sp"
-                        android:textColor="#222222"/>
+                        android:textColor="@color/text_primary"/>
                 </LinearLayout>
 
                 <!-- KHU VỰC -->
@@ -300,7 +300,7 @@
                         android:layout_height="wrap_content"
                         android:text="Khu vực"
                         android:textSize="13sp"
-                        android:textColor="#888888"/>
+                        android:textColor="@color/text_secondary"/>
 
                     <TextView
                         android:id="@+id/txtArea"
@@ -309,7 +309,7 @@
                         android:layout_weight="1"
                         android:text="—"
                         android:textSize="13sp"
-                        android:textColor="#222222"/>
+                        android:textColor="@color/text_primary"/>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
@@ -323,7 +323,7 @@
         android:paddingHorizontal="16dp"
         android:paddingTop="10dp"
         android:paddingBottom="14dp"
-        android:background="#FFFFFF">
+        android:background="@color/surface">
 
         <Button
             android:id="@+id/btnRequest"
@@ -332,9 +332,9 @@
             android:text="Gửi yêu cầu nhận"
             android:textAllCaps="false"
             android:textStyle="bold"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="15sp"
-            android:backgroundTint="#247B53"/>
+            android:backgroundTint="@color/green"/>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -359,7 +359,7 @@
                     android:layout_height="19dp"
                     android:contentDescription="Lưu vật phẩm"
                     android:src="@drawable/heart"
-                    app:tint="#247B53" />
+                    app:tint="@color/green" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -367,13 +367,13 @@
                     android:layout_marginStart="8dp"
                     android:text="Lưu vật phẩm"
                     android:textSize="14sp"
-                    android:textColor="#247B53"/>
+                    android:textColor="@color/green_dark"/>
             </LinearLayout>
 
             <View
                 android:layout_width="1dp"
                 android:layout_height="24dp"
-                android:background="#E0E0E0"/>
+                android:background="@color/stroke_soft"/>
 
             <!-- BÁO CÁO -->
             <LinearLayout
@@ -390,7 +390,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@android:drawable/ic_dialog_alert"
-                    app:tint="#888888"
+                    app:tint="@color/text_secondary"
                     android:contentDescription="Báo cáo"/>
 
                 <TextView
@@ -399,7 +399,7 @@
                     android:layout_marginStart="8dp"
                     android:text="Báo cáo"
                     android:textSize="14sp"
-                    android:textColor="#888888"/>
+                    android:textColor="@color/text_secondary"/>
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

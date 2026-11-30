@@ -71,6 +71,7 @@
 
             </LinearLayout>
 
+            <include layout="@layout/view_shake_banner" />
 
             <!-- SEARCH -->
             <LinearLayout
@@ -88,7 +89,8 @@
                     android:layout_width="15dp"
                     android:layout_height="15dp"
                     android:src="@drawable/search_icon"
-                    android:contentDescription="Tìm kiếm"/>
+                    android:contentDescription="Tìm kiếm"
+                    app:tint="@color/text_secondary"/>
 
                 <EditText
                     android:id="@+id/searchInput"
@@ -201,6 +203,51 @@
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:clipToPadding="false"/>
+
+            <LinearLayout
+                android:id="@+id/skeletonContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:importantForAccessibility="no">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        layout="@layout/item_product_skeleton" />
+
+                    <include
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        layout="@layout/item_product_skeleton" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        layout="@layout/item_product_skeleton" />
+
+                    <include
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        layout="@layout/item_product_skeleton" />
+                </LinearLayout>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/emptyText"

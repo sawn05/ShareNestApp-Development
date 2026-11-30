@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F8F6">
+    android:background="@color/page_bg">
 
     <!-- HEADER -->
     <LinearLayout
@@ -15,14 +15,14 @@
         android:gravity="center_vertical"
         android:paddingStart="18dp"
         android:paddingEnd="18dp"
-        android:background="#247B53">
+        android:background="@color/brand_green_dark">
 
         <ImageView
             android:id="@+id/btnBack"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:src="@drawable/back"
-            app:tint="#ffffff"
+            app:tint="@color/white"
             android:contentDescription="Quay lại" />
 
         <TextView
@@ -32,7 +32,7 @@
             android:text="Bài đăng của tôi"
             android:textSize="19sp"
             android:textStyle="bold"
-            android:textColor="#ffffff"
+            android:textColor="@color/white"
             android:includeFontPadding="false" />
 
     </LinearLayout>
@@ -42,7 +42,7 @@
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:padding="8dp"
-        android:background="#FFFFFF">
+        android:background="@color/surface">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -66,7 +66,7 @@
                     android:gravity="center"
                     android:text="Còn khả dụng"
                     android:textSize="12sp"
-                    android:textColor="#167950"
+                    android:textColor="@color/green"
                     android:includeFontPadding="false"
                     android:singleLine="true" />
 
@@ -94,7 +94,7 @@
                     android:gravity="center"
                     android:text="Đã có người nhận"
                     android:textSize="11sp"
-                    android:textColor="#7A8982"
+                    android:textColor="@color/text_secondary"
                     android:includeFontPadding="false"
                     android:maxLines="2" />
 
@@ -123,7 +123,7 @@
                     android:gravity="center"
                     android:text="Đã hoàn tất"
                     android:textSize="12sp"
-                    android:textColor="#7A8982"
+                    android:textColor="@color/text_secondary"
                     android:includeFontPadding="false"
                     android:singleLine="true" />
 
@@ -150,7 +150,7 @@
         android:paddingBottom="10dp"
         android:text="Đang tải bài đăng..."
         android:textSize="12sp"
-        android:textColor="#7A8982" />
+        android:textColor="@color/text_secondary" />
 
     <!-- DANH SÁCH BÀI ĐĂNG -->
     <FrameLayout
@@ -176,7 +176,7 @@
             android:padding="24dp"
             android:text="Chưa có bài đăng trong mục này"
             android:textSize="14sp"
-            android:textColor="#7A8982"
+            android:textColor="@color/text_secondary"
             android:visibility="gone" />
 
     </FrameLayout>

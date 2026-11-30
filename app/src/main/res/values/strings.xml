@@ -112,6 +112,29 @@
     <string name="settings_shake_refresh">Lắc điện thoại để làm mới</string>
     <string name="settings_logout">Đăng xuất</string>
 
+    <string name="appearance_section_title">CHẾ ĐỘ GIAO DIỆN</string>
+    <string name="appearance_auto_title">Tự động theo ánh sáng</string>
+    <string name="appearance_auto_subtitle">Thay đổi theo ánh sáng môi trường</string>
+    <string name="appearance_auto_unavailable">Không khả dụng trên thiết bị này</string>
+    <string name="appearance_light_subtitle">Luôn sử dụng giao diện sáng</string>
+    <string name="appearance_dark_subtitle">Luôn dùng giao diện tối</string>
+    <string name="appearance_sensor_title">ÁNH SÁNG HIỆN TẠI</string>
+    <string name="appearance_sensor_waiting">Đang chờ dữ liệu cảm biến...</string>
+    <string name="appearance_lux_low">Mức thấp %1$d lux</string>
+    <string name="appearance_lux_mid">Mức vừa %1$d lux</string>
+    <string name="appearance_lux_high">Mức cao %1$d lux</string>
+    <string name="appearance_band_low">Thấp</string>
+    <string name="appearance_band_mid">Vừa</string>
+    <string name="appearance_band_high">Cao</string>
+    <string name="appearance_status_low">Đã tự động chuyển sang giao diện Tối.</string>
+    <string name="appearance_status_high">Đã tự động chuyển sang giao diện Sáng.</string>
+    <string name="appearance_status_mid_light">Đang giữ giao diện Sáng trong vùng trung gian.</string>
+    <string name="appearance_status_mid_dark">Đang giữ giao diện Tối trong vùng trung gian.</string>
+    <string name="appearance_status_fixed_light">Đang dùng giao diện Sáng cố định.</string>
+    <string name="appearance_status_fixed_dark">Đang dùng giao diện Tối cố định.</string>
+    <string name="appearance_hysteresis_note">Vùng ánh sáng trung gian giữ nguyên chế độ hiện tại để tránh nhấp nháy.</string>
+    <string name="appearance_no_sensor">Không có cảm biến ánh sáng. Tự động theo ánh sáng không khả dụng. Hãy chọn Sáng hoặc Tối.</string>
+
     <string name="cannot_send_to_self">Bạn không thể gửi yêu cầu cho bài đăng của mình</string>
 
     <string name="welcome_back">Chào mừng trở lại</string>
@@ -120,4 +143,8 @@
     <string name="login_button">Đăng nhập</string>
     <string name="dont_have_account">Chưa có tài khoản?</string>
     <string name="sign_up">Đăng ký</string>
+    <string name="login_email_hint">Email</string>
+    <string name="login_password_hint">Mật khẩu</string>
+    <string name="shake_refresh_hint">Lắc điện thoại để làm mới danh sách</string>
+    <string name="shake_refreshing">Đang làm mới danh sách...</string>
 </resources>

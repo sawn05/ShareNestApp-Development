@@ -2,12 +2,13 @@ package com.example.sharecare.utils;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
+
+import androidx.core.content.ContextCompat;
 
 import com.example.sharecare.R;
 import com.example.sharecare.activities.AddProductActivity;
@@ -51,9 +52,9 @@ public final class BottomNavHelper {
     }
 
     public static void highlight(Activity activity, String selectedTab) {
-        int green = Color.parseColor("#167950");
-        int gray = Color.parseColor("#718079");
-        int lightGreen = Color.parseColor("#E8F5ED");
+        int green = ContextCompat.getColor(activity, R.color.nav_selected_fg);
+        int gray = ContextCompat.getColor(activity, R.color.nav_unselected_fg);
+        int lightGreen = ContextCompat.getColor(activity, R.color.nav_selected_bg);
 
         int[] backgrounds = {
                 R.id.navHomeBackground,

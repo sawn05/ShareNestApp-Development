@@ -1,12 +1,22 @@
 package com.example.sharecare.activities;
 
 import android.Manifest;
+import android.animation.ObjectAnimator;
+import android.content.Context;
 import android.content.pm.PackageManager;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
 import android.location.Location;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.view.animation.LinearInterpolator;
 import android.util.Log;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -26,6 +36,7 @@ import com.example.sharecare.adapters.SharenestProductAdapter;
 import com.example.sharecare.fragments.MyPostsFragment;
 import com.example.sharecare.models.SharenestProduct;
 import com.example.sharecare.utils.BottomNavHelper;
+import com.example.sharecare.utils.ShakeDetector;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
@@ -45,17 +56,37 @@ import android.app.Activity;
 import android.content.Intent;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-public class HomeActivity extends AppCompatActivity {
+public class HomeActivity extends AppCompatActivity implements SensorEventListener {
 
     private static final int LOCATION_REQUEST = 101;
     private static final String TAG = "ShareNestHome";
+    private static final long MIN_REFRESH_FEEDBACK_MS = 600L;
 
     private FirebaseFirestore firestore;
     private FusedLocationProviderClient locationClient;
     private ListenerRegistration productListener;
 
+    private SensorManager sensorManager;
+    private Sensor accelerometer;
+    private ShakeDetector shakeDetector;
+
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private boolean refreshing;
+    private boolean refreshCompletionScheduled;
+    private long refreshStartedAt;
+    private ObjectAnimator shakeIconAnimator;
+    private final Runnable refreshCompletion = () -> {
+        refreshing = false;
+        refreshCompletionScheduled = false;
+        setShakeUi(false);
+    };
+
     private RecyclerView nearbyRecycler;
     private RecyclerView latestRecycler;
+    private View shakeBanner;
+    private ImageView shakeIcon;
+    private TextView shakeBannerText;
+    private View skeletonContainer;
 
     private SharenestProductAdapter nearbyAdapter;
     private SharenestProductAdapter latestAdapter;
@@ -94,6 +125,12 @@ public class HomeActivity extends AppCompatActivity {
 
         locationClient =
                 LocationServices.getFusedLocationProviderClient(this);
+
+        sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+        accelerometer = sensorManager == null
+                ? null
+                : sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+        shakeDetector = new ShakeDetector();
 
         initViews();
         locationPickerLauncher = registerForActivityResult(
@@ -145,11 +182,59 @@ public class HomeActivity extends AppCompatActivity {
         requestLocation();
     }
 
-    // Ánh xạ các thành phần XML
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (accelerometer != null && sensorManager != null) {
+            sensorManager.registerListener(
+                    this,
+                    accelerometer,
+                    SensorManager.SENSOR_DELAY_NORMAL
+            );
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        if (sensorManager != null) {
+            sensorManager.unregisterListener(this);
+        }
+        stopShakeIconAnimation();
+        super.onPause();
+    }
+
+    @Override
+    public void onSensorChanged(SensorEvent event) {
+        if (event.sensor.getType() != Sensor.TYPE_ACCELEROMETER
+                || event.values.length < 3
+                || refreshing) {
+            return;
+        }
+
+        boolean shouldRefresh = shakeDetector.onAccelerometer(
+                event.values[0],
+                event.values[1],
+                event.values[2],
+                SystemClock.elapsedRealtime()
+        );
+
+        if (shouldRefresh) {
+            refreshProducts();
+        }
+    }
+
+    @Override
+    public void onAccuracyChanged(Sensor sensor, int accuracy) {
+    }
+
     private void initViews() {
 
         nearbyRecycler = findViewById(R.id.nearbyRecycler);
         latestRecycler = findViewById(R.id.latestRecycler);
+        shakeBanner = findViewById(R.id.shakeBanner);
+        shakeIcon = findViewById(R.id.shakeIcon);
+        shakeBannerText = findViewById(R.id.shakeBannerText);
+        skeletonContainer = findViewById(R.id.skeletonContainer);
 
         categoryRow = findViewById(R.id.categoryRow);
         searchInput = findViewById(R.id.searchInput);
@@ -179,12 +264,15 @@ public class HomeActivity extends AppCompatActivity {
         }
 
         if (nearbyRecycler == null || latestRecycler == null ||
+                shakeBanner == null || shakeIcon == null ||
+                shakeBannerText == null || skeletonContainer == null ||
                 categoryRow == null || searchInput == null ||
                 locationText == null || emptyText == null ||
                 nearbySubtitle == null) {
             throw new IllegalStateException(
                     "activity_home.xml thiếu ID bắt buộc: nearbyRecycler, " +
-                            "latestRecycler, categoryRow, searchInput, locationText, " +
+                            "latestRecycler, shakeBanner, shakeIcon, shakeBannerText, " +
+                            "skeletonContainer, categoryRow, searchInput, locationText, " +
                             "emptyText hoặc nearbySubtitle");
         }
     }
@@ -301,8 +389,14 @@ public class HomeActivity extends AppCompatActivity {
     // Đọc dữ liệu thật từ Firestore
     private void loadProducts() {
 
-        emptyText.setVisibility(View.VISIBLE);
-        emptyText.setText("Đang tải vật phẩm...");
+        if (!refreshing) {
+            emptyText.setVisibility(View.VISIBLE);
+            emptyText.setText("Đang tải vật phẩm...");
+        }
+
+        if (productListener != null) {
+            productListener.remove();
+        }
 
         productListener = firestore
                 .collection("products")
@@ -314,6 +408,8 @@ public class HomeActivity extends AppCompatActivity {
 
 
                     if (error != null) {
+
+                        finishRefresh();
 
                         emptyText.setVisibility(View.VISIBLE);
 
@@ -345,8 +441,74 @@ public class HomeActivity extends AppCompatActivity {
                     }
 
                     filterProducts();
+                    finishRefresh();
 
                 });
+    }
+
+    private void refreshProducts() {
+        if (refreshing) {
+            return;
+        }
+
+        refreshing = true;
+        refreshCompletionScheduled = false;
+        refreshStartedAt = SystemClock.elapsedRealtime();
+        setShakeUi(true);
+        loadProducts();
+        requestLocation();
+    }
+
+    private void finishRefresh() {
+        if (!refreshing || refreshCompletionScheduled) {
+            return;
+        }
+
+        refreshCompletionScheduled = true;
+        long elapsed = SystemClock.elapsedRealtime() - refreshStartedAt;
+        long remaining = Math.max(0, MIN_REFRESH_FEEDBACK_MS - elapsed);
+        mainHandler.postDelayed(refreshCompletion, remaining);
+    }
+
+    private void setShakeUi(boolean isRefreshing) {
+        if (isRefreshing) {
+            shakeBannerText.setText(R.string.shake_refreshing);
+            shakeIcon.setImageResource(R.drawable.ic_refresh);
+            shakeIcon.setColorFilter(ContextCompat.getColor(
+                    this, R.color.green_dark));
+            startShakeIconAnimation();
+            nearbyRecycler.setVisibility(View.GONE);
+            latestRecycler.setVisibility(View.GONE);
+            skeletonContainer.setVisibility(View.VISIBLE);
+            emptyText.setVisibility(View.GONE);
+            return;
+        }
+
+        shakeBannerText.setText(R.string.shake_refresh_hint);
+        shakeIcon.setImageResource(R.drawable.ic_shake_phone);
+        shakeIcon.clearColorFilter();
+        stopShakeIconAnimation();
+        nearbyRecycler.setVisibility(View.VISIBLE);
+        latestRecycler.setVisibility(View.VISIBLE);
+        skeletonContainer.setVisibility(View.GONE);
+    }
+
+    private void startShakeIconAnimation() {
+        stopShakeIconAnimation();
+        shakeIconAnimator = ObjectAnimator.ofFloat(
+                shakeIcon, "rotation", 0f, 360f);
+        shakeIconAnimator.setDuration(900L);
+        shakeIconAnimator.setInterpolator(new LinearInterpolator());
+        shakeIconAnimator.setRepeatCount(ObjectAnimator.INFINITE);
+        shakeIconAnimator.start();
+    }
+
+    private void stopShakeIconAnimation() {
+        if (shakeIconAnimator != null) {
+            shakeIconAnimator.cancel();
+            shakeIconAnimator = null;
+        }
+        shakeIcon.setRotation(0f);
     }
 
     // Lọc theo danh mục và từ khóa
@@ -659,6 +821,8 @@ public class HomeActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+
+        mainHandler.removeCallbacks(refreshCompletion);
 
         if (productListener != null) {
             productListener.remove();
