@@ -51,7 +51,8 @@
     <color name="nav_selected_fg">#2F6B4F</color>
     <color name="nav_unselected_fg">#718079</color>
     <color name="nav_add_bg">#2E3330</color>
-    <color name="nav_add_label">#2E3330</color>
+    <color name="nav_add_label">#247B53</color>
+    <color name="nav_add_button_bg">#247B53</color>
 
     <!-- ShareNestApp colors -->
     <color name="purple_200">#FFBB86FC</color>

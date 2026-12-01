@@ -46,4 +46,5 @@
     <color name="nav_unselected_fg">#B8C0BB</color>
     <color name="nav_add_bg">#2E3330</color>
     <color name="nav_add_label">#E8EFEA</color>
+    <color name="nav_add_button_bg">#2E3330</color>
 </resources>
