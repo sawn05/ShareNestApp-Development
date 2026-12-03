@@ -21,7 +21,6 @@
             android:name=".activities.MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
         <activity
             android:name=".activities.LoginActivity"
             android:exported="true"
@@ -32,64 +31,28 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".activities.RegisterActivity"
             android:exported="true"
             android:theme="@style/Theme.ShareCare.Screen" />
-
         <activity
             android:name=".activities.ProductListActivity"
             android:exported="true"
             android:theme="@style/Theme.ShareCare.Screen" />
-
         <activity
             android:name=".activities.ProductDetailActivity"
             android:exported="false"
             android:theme="@style/Theme.ShareCare.Screen" />
-
         <activity
             android:name=".activities.ProductFilterActivity"
             android:exported="false"
             android:theme="@style/Theme.ShareCare.Screen" />
-
         <activity
             android:name=".activities.SendRequestActivity"
             android:exported="false"
             android:theme="@style/Theme.ShareCare.Screen" />
-
         <activity
             android:name=".activities.RequestSentActivity"
-            android:exported="false"
-            android:theme="@style/Theme.ShareCare.Screen" />
-
-        <activity
-            android:name=".activities.ReceivedRequestsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.ShareCare.Screen" />
-
-        <activity
-            android:name=".activities.MyRequestsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.ShareCare.Screen" />
-
-        <activity
-            android:name=".activities.NotificationActivity"
-            android:exported="false"
-            android:theme="@style/Theme.ShareCare.Screen" />
-
-        <activity
-            android:name=".activities.NotificationDetailActivity"
-            android:exported="false"
-            android:theme="@style/Theme.ShareCare.Screen" />
-
-        <activity
-            android:name=".activities.RequestDetailActivity"
-            android:exported="false"
-            android:theme="@style/Theme.ShareCare.Screen" />
-
-        <activity
-            android:name=".activities.SettingsActivity"
             android:exported="false"
             android:theme="@style/Theme.ShareCare.Screen" />
 
@@ -117,8 +80,23 @@
         <activity
             android:name=".activities.HomeActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.ShareCare.Screen" />
+            android:theme="@style/Theme.ShareCare.Screen"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".activities.AccountInfoActivity"
+            android:exported="false"
+            android:theme="@style/Theme.ShareCare.Screen"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activities.ChangePasswordActivity"
+            android:exported="false"
+            android:theme="@style/Theme.ShareCare.Screen"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

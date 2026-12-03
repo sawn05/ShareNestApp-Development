@@ -1,68 +1,100 @@
-package com.example.sharecare.activities;
 
-import android.content.Intent;
+package com.example.sharecare.fragments;
+
+
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.sharecare.R;
-import com.example.sharecare.utils.DemoStore;
-import com.example.sharecare.utils.WindowInsetsUi;
+import com.example.sharecare.activities.HomeActivity;
 import com.example.sharecare.adapters.NotificationAdapter;
 import com.example.sharecare.models.Notification;
 import com.example.sharecare.utils.BottomNavHelper;
+import com.example.sharecare.utils.DemoStore;
+
 import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.ListenerRegistration;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class NotificationActivity extends AppCompatActivity {
+public class NotificationFragment extends Fragment {
 
     private RecyclerView rvNotifications;
+    private View layoutEmpty;
 
-    private List<Notification> notificationList;
+    private final List<Notification> notificationList =
+            new ArrayList<>();
 
     private NotificationAdapter adapter;
-
     private FirebaseFirestore db;
-
     private ListenerRegistration listenerRegistration;
 
     private String currentUserId;
-
-    private View layoutEmpty;
-
     private boolean demoMode;
 
+    @Nullable
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_notifications);
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
 
-        WindowInsetsUi.addTopPadding(
-                findViewById(android.R.id.content)
+        return inflater.inflate(
+                R.layout.fragment_notifications,
+                container,
+                false
         );
+    }
 
-        rvNotifications = findViewById(R.id.rvNotifications);
-        layoutEmpty = findViewById(R.id.layoutEmpty);
+    @Override
+    public void onViewCreated(
+            @NonNull View view,
+            @Nullable Bundle savedInstanceState) {
 
-        findViewById(R.id.btnBack).setOnClickListener(v ->
-                getOnBackPressedDispatcher().onBackPressed()
-        );
+        super.onViewCreated(view, savedInstanceState);
+
+        rvNotifications =
+                view.findViewById(R.id.rvNotifications);
+
+        layoutEmpty =
+                view.findViewById(R.id.layoutEmpty);
+
+        View btnBack = view.findViewById(R.id.btnBack);
+
+        if (btnBack != null) {
+
+            btnBack.setOnClickListener(v -> {
+
+                if (requireActivity() instanceof HomeActivity) {
+
+                    ((HomeActivity) requireActivity())
+                            .openTab(BottomNavHelper.TAB_HOME);
+
+                } else {
+
+                    requireActivity()
+                            .getOnBackPressedDispatcher()
+                            .onBackPressed();
+                }
+            });
+        }
 
         db = FirebaseFirestore.getInstance();
 
-        demoMode = FirebaseAuth.getInstance().getCurrentUser()
-                == null;
-
-        notificationList = new ArrayList<>();
+        notificationList.clear();
 
         adapter = new NotificationAdapter(
                 notificationList,
@@ -70,30 +102,32 @@ public class NotificationActivity extends AppCompatActivity {
         );
 
         rvNotifications.setLayoutManager(
-                new LinearLayoutManager(this)
+                new LinearLayoutManager(requireContext())
         );
 
         rvNotifications.setAdapter(adapter);
 
-        BottomNavHelper.attach(this, null);
+        FirebaseUser user = FirebaseAuth.getInstance()
+                .getCurrentUser();
+
+        demoMode = user == null;
 
         if (demoMode) {
             loadDemoNotifications();
             return;
         }
 
-        currentUserId = FirebaseAuth.getInstance()
-                .getCurrentUser()
-                .getUid();
+        currentUserId = user.getUid();
 
         listenNotifications();
     }
 
     @Override
-    protected void onResume() {
+    public void onResume() {
+
         super.onResume();
 
-        if (demoMode) {
+        if (demoMode && adapter != null) {
             loadDemoNotifications();
         }
     }
@@ -101,76 +135,101 @@ public class NotificationActivity extends AppCompatActivity {
     private void loadDemoNotifications() {
 
         notificationList.clear();
+
         notificationList.addAll(
                 DemoStore.get().getNotifications()
         );
 
-        adapter.notifyDataSetChanged();
-
-        layoutEmpty.setVisibility(
-                notificationList.isEmpty()
-                        ? View.VISIBLE
-                        : View.GONE
-        );
+        refreshList();
     }
 
     private void listenNotifications() {
+
+        if (listenerRegistration != null) {
+            listenerRegistration.remove();
+        }
 
         listenerRegistration = db.collection("notifications")
                 .whereEqualTo("userId", currentUserId)
                 .addSnapshotListener((snapshots, error) -> {
 
-                    if (error != null) {
-                        if (listenerRegistration != null) {
-                            listenerRegistration.remove();
-                        }
-
-                        Toast.makeText(this,
-                                "Không truy cập được Firestore.",
-                                Toast.LENGTH_SHORT).show();
-
-                        layoutEmpty.setVisibility(View.VISIBLE);
+                    if (!isAdded()
+                            || getView() == null
+                            || adapter == null) {
                         return;
                     }
 
-                    if (snapshots == null) return;
+                    if (error != null) {
+
+                        if (listenerRegistration != null) {
+                            listenerRegistration.remove();
+                            listenerRegistration = null;
+                        }
+
+                        Toast.makeText(
+                                requireContext(),
+                                "Không truy cập được Firestore.",
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        notificationList.clear();
+                        refreshList();
+
+                        return;
+                    }
+
+                    if (snapshots == null) {
+                        return;
+                    }
 
                     notificationList.clear();
 
                     for (var document : snapshots.getDocuments()) {
 
-                        Notification notification = new Notification();
+                        Notification notification =
+                                new Notification();
+
                         notification.setNotificationId(
                                 document.getId()
                         );
+
                         notification.setUserId(
                                 document.getString("userId")
                         );
+
                         notification.setTitle(
                                 document.getString("title")
                         );
+
                         String content =
                                 document.getString("content");
 
                         if (content == null) {
-                            content = document.getString("message");
+
+                            content =
+                                    document.getString("message");
                         }
 
                         notification.setContent(content);
+
                         notification.setType(
                                 document.getString("type")
                         );
+
                         notification.setRequestId(
                                 document.getString("requestId")
                         );
+
                         notification.setProductId(
                                 document.getString("productId")
                         );
+
                         notification.setRead(
                                 Boolean.TRUE.equals(
                                         document.getBoolean("isRead")
                                 )
                         );
+
                         notification.setCreatedAt(
                                 document.getTimestamp("createdAt")
                         );
@@ -190,16 +249,28 @@ public class NotificationActivity extends AppCompatActivity {
                     );
 
                     demoMode = false;
-                    adapter.notifyDataSetChanged();
-                    layoutEmpty.setVisibility(
-                            notificationList.isEmpty()
-                                    ? View.VISIBLE
-                                    : View.GONE
-                    );
+
+                    refreshList();
                 });
     }
 
+    private void refreshList() {
+
+        if (adapter == null || layoutEmpty == null) {
+            return;
+        }
+
+        adapter.notifyDataSetChanged();
+
+        layoutEmpty.setVisibility(
+                notificationList.isEmpty()
+                        ? View.VISIBLE
+                        : View.GONE
+        );
+    }
+
     private long timestampMillis(Timestamp timestamp) {
+
         return timestamp == null
                 ? 0
                 : timestamp.toDate().getTime();
@@ -207,24 +278,22 @@ public class NotificationActivity extends AppCompatActivity {
 
     private void openNotification(Notification notification) {
 
+        if (!isAdded() || getView() == null) {
+            return;
+        }
+
         if (demoMode) {
+
             DemoStore.get().markNotificationRead(
                     notification.getNotificationId()
             );
 
-            adapter.notifyDataSetChanged();
+            notification.setRead(true);
 
-            Intent intent = new Intent(
-                    this,
-                    NotificationDetailActivity.class
-            );
+            refreshList();
 
-            intent.putExtra(
-                    "notificationId",
-                    notification.getNotificationId()
-            );
+            openDetail(notification);
 
-            startActivity(intent);
             return;
         }
 
@@ -233,31 +302,56 @@ public class NotificationActivity extends AppCompatActivity {
                 .update("isRead", true)
                 .addOnSuccessListener(unused -> {
 
-                    Intent intent = new Intent(
-                            this,
-                            NotificationDetailActivity.class
-                    );
+                    if (isAdded() && getView() != null) {
+                        openDetail(notification);
+                    }
+                })
+                .addOnFailureListener(e -> {
 
-                    intent.putExtra(
-                            "notificationId",
+                    if (isAdded() && getView() != null) {
+
+                        Toast.makeText(
+                                requireContext(),
+                                "Không thể mở thông báo",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                });
+    }
+
+
+    private void openDetail(Notification notification) {
+
+        if (!isAdded() || notification == null) {
+            return;
+        }
+
+        if (requireActivity() instanceof HomeActivity) {
+
+            ((HomeActivity) requireActivity())
+                    .openNotificationDetail(
                             notification.getNotificationId()
                     );
-
-                    startActivity(intent);
-                })
-                .addOnFailureListener(e ->
-                        Toast.makeText(this,
-                                "Không thể mở thông báo",
-                                Toast.LENGTH_SHORT).show()
-                );
+        }
     }
 
     @Override
-    protected void onDestroy() {
-        super.onDestroy();
+    public void onDestroyView() {
 
         if (listenerRegistration != null) {
+
             listenerRegistration.remove();
+            listenerRegistration = null;
         }
+
+        if (rvNotifications != null) {
+            rvNotifications.setAdapter(null);
+        }
+
+        rvNotifications = null;
+        layoutEmpty = null;
+        adapter = null;
+
+        super.onDestroyView();
     }
 }

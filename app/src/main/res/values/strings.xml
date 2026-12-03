@@ -24,6 +24,7 @@
     <string name="status_pending">Đang chờ</string>
     <string name="status_accepted">Đã chấp nhận</string>
     <string name="status_rejected">Đã từ chối</string>
+    <string name="status_cancelled">Đã thu hồi</string>
     <string name="accept">Chấp nhận</string>
     <string name="reject">Từ chối</string>
 
@@ -49,7 +50,7 @@
     <string name="nav_requests">Yêu cầu</string>
     <string name="nav_posts">Bài đăng</string>
     <string name="nav_notifications">Thông báo</string>
-    <string name="nav_profile">Cá nhân</string>
+    <string name="nav_profile">Tài khoản</string>
     <string name="nav_post">Đăng bài</string>
 
     <string name="search_products_hint">Tìm nhu yếu phẩm...</string>

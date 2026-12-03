@@ -9,6 +9,7 @@ import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import com.example.sharecare.activities.HomeActivity;
 
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
@@ -16,7 +17,7 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
 import com.example.sharecare.R;
-import com.example.sharecare.activities.NotificationActivity;
+import com.example.sharecare.fragments.NotificationFragment;
 
 public final class SystemNotificationHelper {
 
@@ -40,7 +41,21 @@ public final class SystemNotificationHelper {
 
         createChannel(activity);
 
-        Intent contentIntent = new Intent(activity, NotificationActivity.class);
+        Intent contentIntent = new Intent(
+                activity,
+                HomeActivity.class
+        );
+
+        contentIntent.putExtra(
+                "openTab",
+                BottomNavHelper.TAB_NOTIFICATIONS
+        );
+
+        contentIntent.addFlags(
+                Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        | Intent.FLAG_ACTIVITY_SINGLE_TOP
+        );
+
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 activity,
                 0,

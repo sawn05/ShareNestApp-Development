@@ -1,3 +1,4 @@
+
 package com.example.sharecare.activities;
 
 import android.content.Intent;
@@ -14,18 +15,25 @@ public class RequestSentActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_request_sent);
-        BottomNavHelper.attach(this, BottomNavHelper.TAB_REQUESTS);
+
+        BottomNavHelper.attach(
+                this,
+                BottomNavHelper.TAB_REQUESTS
+        );
 
         WindowInsetsUi.addTopPadding(
                 findViewById(android.R.id.content)
         );
 
-        TextView tvSentMessage = findViewById(R.id.tvSentMessage);
-        String productName = getIntent().getStringExtra(
-                "productName"
-        );
+        TextView tvSentMessage =
+                findViewById(R.id.tvSentMessage);
+
+        String productName =
+                getIntent().getStringExtra("productName");
 
         tvSentMessage.setText(
                 getString(
@@ -36,32 +44,39 @@ public class RequestSentActivity extends AppCompatActivity {
                 )
         );
 
-        findViewById(R.id.btnBack).setOnClickListener(v ->
-                getOnBackPressedDispatcher().onBackPressed()
+        findViewById(R.id.btnBack)
+                .setOnClickListener(v ->
+                        getOnBackPressedDispatcher()
+                                .onBackPressed()
+                );
+
+        findViewById(R.id.btnViewRequests)
+                .setOnClickListener(v ->
+                        openHomeTab(BottomNavHelper.TAB_REQUESTS)
+                );
+
+        findViewById(R.id.btnContinueBrowsing)
+                .setOnClickListener(v ->
+                        openHomeTab(BottomNavHelper.TAB_HOME)
+                );
+    }
+
+    private void openHomeTab(String tab) {
+
+        Intent intent = new Intent(
+                this,
+                HomeActivity.class
         );
 
-        findViewById(R.id.btnViewRequests).setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    this,
-                    MyRequestsActivity.class
-            );
-            intent.addFlags(
-                    Intent.FLAG_ACTIVITY_CLEAR_TOP
-                            | Intent.FLAG_ACTIVITY_SINGLE_TOP
-            );
-            startActivity(intent);
-        });
+        intent.putExtra("openTab", tab);
 
-        findViewById(R.id.btnContinueBrowsing).setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    this,
-                    HomeActivity.class
-            );
-            intent.addFlags(
-                    Intent.FLAG_ACTIVITY_CLEAR_TOP
-                            | Intent.FLAG_ACTIVITY_SINGLE_TOP
-            );
-            startActivity(intent);
-        });
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        | Intent.FLAG_ACTIVITY_SINGLE_TOP
+        );
+
+        startActivity(intent);
+
+        finish();
     }
 }

@@ -13,8 +13,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
 import android.util.Log;
@@ -23,6 +23,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
@@ -34,6 +35,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.sharecare.R;
 import com.example.sharecare.adapters.SharenestProductAdapter;
 import com.example.sharecare.fragments.MyPostsFragment;
+import com.example.sharecare.fragments.SearchFragment;
+import com.example.sharecare.fragments.MyRequestsFragment;
+import com.example.sharecare.fragments.SettingsFragment;
+import com.example.sharecare.fragments.ProfileFragment;
+import com.example.sharecare.fragments.NotificationFragment;
+import com.example.sharecare.fragments.NotificationDetailFragment;
+import com.example.sharecare.fragments.RequestDetailFragment;
+import com.example.sharecare.fragments.ReceivedRequestsFragment;
 import com.example.sharecare.models.SharenestProduct;
 import com.example.sharecare.utils.BottomNavHelper;
 import com.example.sharecare.utils.ShakeDetector;
@@ -96,6 +105,9 @@ public class HomeActivity extends AppCompatActivity implements SensorEventListen
     private TextView locationText;
     private TextView emptyText;
     private TextView nearbySubtitle;
+    private static final String KEY_SELECTED_TAB = "selected_tab";
+
+    private String currentSelectedTab = BottomNavHelper.TAB_HOME;
     private ActivityResultLauncher<Intent> locationPickerLauncher;
     private int selectedRadiusKm = 5;
     private final List<SharenestProduct> allProducts = new ArrayList<>();
@@ -176,7 +188,8 @@ public class HomeActivity extends AppCompatActivity implements SensorEventListen
         setupRecyclerViews();
         setupCategories();
         setupSearch();
-        setupNavigation();
+        setupNavigation(savedInstanceState);
+        setupBackNavigation();
 
         loadProducts();
         requestLocation();
@@ -304,62 +317,164 @@ public class HomeActivity extends AppCompatActivity implements SensorEventListen
     }
 
     // Tạo các nút danh mục
+
+    // Tạo các nút danh mục
     private void setupCategories() {
+
         categoryRow.removeAllViews();
 
+        // Chỉ cho phép chọn một danh mục
+        categoryRow.setSingleSelection(true);
+        categoryRow.setSelectionRequired(true);
+
+        // Màu xanh chủ đạo
+        int selectedColor = ContextCompat.getColor(
+                this,
+                R.color.brand_green_dark
+        );
+
+        // Màu nền khi chưa chọn
+        int normalColor = ContextCompat.getColor(
+                this,
+                R.color.surface
+        );
+
+        // Màu chữ khi chưa chọn
+        int normalTextColor = ContextCompat.getColor(
+                this,
+                R.color.text_primary
+        );
+
         for (String categoryName : categories) {
-            Chip chip = new Chip(this, null, R.style.Widget_ShareCare_FilterChip);
+
+            Chip chip = new Chip(
+                    this,
+                    null,
+                    R.style.Widget_ShareCare_FilterChip
+            );
+
+            chip.setId(View.generateViewId());
+
             chip.setText(categoryName);
             chip.setTextSize(12);
-            chip.setChecked(categoryName.equals(selectedCategory));
 
-            chip.setOnClickListener(v -> {
-                selectedCategory = categoryName;
-                setupCategories();
-                filterProducts();
-            });
+            chip.setCheckable(true);
+            chip.setClickable(true);
+
+            // Không hiển thị dấu tích
+            chip.setCheckedIconVisible(false);
+
+            // Trạng thái được chọn và chưa được chọn
+            int[][] states = new int[][]{
+                    new int[]{android.R.attr.state_checked},
+                    new int[]{}
+            };
+
+            // Thay đổi màu nền
+            chip.setChipBackgroundColor(
+                    new ColorStateList(
+                            states,
+                            new int[]{
+                                    selectedColor,
+                                    normalColor
+                            }
+                    )
+            );
+
+            // Thay đổi màu chữ
+            chip.setTextColor(
+                    new ColorStateList(
+                            states,
+                            new int[]{
+                                    Color.WHITE,
+                                    normalTextColor
+                            }
+                    )
+            );
+
+            // Thay đổi màu viền
+            chip.setChipStrokeColor(
+                    new ColorStateList(
+                            states,
+                            new int[]{
+                                    selectedColor,
+                                    Color.parseColor("#DDE3DF")
+                            }
+                    )
+            );
+
+            chip.setChipStrokeWidth(dp(1));
 
             categoryRow.addView(chip);
+
+            // Chọn danh mục hiện tại
+            chip.setChecked(
+                    categoryName.equals(selectedCategory)
+            );
+
+            // Xử lý khi người dùng chọn danh mục
+            chip.setOnClickListener(v -> {
+
+                selectedCategory = categoryName;
+
+                categoryRow.check(chip.getId());
+
+                filterProducts();
+            });
         }
     }
+
 
     // Tìm kiếm theo tên, danh mục, địa chỉ
     private void setupSearch() {
 
-        searchInput.addTextChangedListener(
-                new TextWatcher() {
+        searchInput.setFocusable(false);
+        searchInput.setFocusableInTouchMode(false);
+        searchInput.setClickable(true);
 
-                    @Override
-                    public void beforeTextChanged(
-                            CharSequence s,
-                            int start,
-                            int count,
-                            int after
-                    ) {
-                    }
-
-                    @Override
-                    public void onTextChanged(
-                            CharSequence s,
-                            int start,
-                            int before,
-                            int count
-                    ) {
-                        filterProducts();
-                    }
-
-                    @Override
-                    public void afterTextChanged(
-                            Editable s
-                    ) {
-                    }
-                }
-        );
+        searchInput.setOnClickListener(v -> {
+            openTab("search");
+        });
     }
 
-    private void setupNavigation() {
-        BottomNavHelper.attach(this, BottomNavHelper.TAB_HOME);
-        String requestedTab = getIntent().getStringExtra("openTab");
+    private void setupNavigation(Bundle savedInstanceState) {
+
+        BottomNavHelper.attach(
+                this,
+                BottomNavHelper.TAB_HOME
+        );
+
+        if (savedInstanceState != null) {
+
+            Fragment restoredFragment =
+                    getSupportFragmentManager()
+                            .findFragmentById(R.id.fragmentContainer);
+
+            if (restoredFragment != null) {
+
+                findViewById(R.id.homeContent)
+                        .setVisibility(View.GONE);
+
+                findViewById(R.id.fragmentContainer)
+                        .setVisibility(View.VISIBLE);
+
+                String restoredTab =
+                        savedInstanceState.getString(KEY_SELECTED_TAB);
+
+                updateSelectedTab(restoredTab);
+
+                return;
+            }
+
+            showHomeContent();
+            updateSelectedTab(BottomNavHelper.TAB_HOME);
+
+            return;
+        }
+
+        String requestedTab =
+                getIntent().getStringExtra("openTab");
+
         openTab(requestedTab);
     }
     private void showFragment(Fragment fragment) {
@@ -376,9 +491,35 @@ public class HomeActivity extends AppCompatActivity implements SensorEventListen
                 .commit();
     }
     private void updateSelectedTab(String selectedTab) {
+
+        currentSelectedTab = selectedTab;
+
         BottomNavHelper.highlight(this, selectedTab);
     }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+
+        outState.putString(
+                KEY_SELECTED_TAB,
+                currentSelectedTab
+        );
+
+        super.onSaveInstanceState(outState);
+    }
     private void showHomeContent() {
+
+        Fragment currentFragment =
+                getSupportFragmentManager()
+                        .findFragmentById(R.id.fragmentContainer);
+
+        if (currentFragment != null) {
+
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .remove(currentFragment)
+                    .commit();
+        }
 
         findViewById(R.id.fragmentContainer)
                 .setVisibility(View.GONE);
@@ -784,14 +925,62 @@ public class HomeActivity extends AppCompatActivity implements SensorEventListen
             );
         }
     }
-    private void openTab(String tab) {
-        if ("posts".equals(tab)) {
+
+
+    public void openTab(String tab) {
+
+        if ("search".equals(tab)) {
+
+            showFragment(new SearchFragment());
+            updateSelectedTab(BottomNavHelper.TAB_HOME);
+
+        } else if (BottomNavHelper.TAB_REQUESTS.equals(tab)) {
+
+            showFragment(new MyRequestsFragment());
+            updateSelectedTab(BottomNavHelper.TAB_REQUESTS);
+
+        } else if (BottomNavHelper.TAB_POSTS.equals(tab)) {
+
             showFragment(new MyPostsFragment());
-            updateSelectedTab("posts");
+            updateSelectedTab(BottomNavHelper.TAB_POSTS);
+
+        } else if (BottomNavHelper.TAB_PROFILE.equals(tab)) {
+
+            showFragment(new ProfileFragment());
+
+            updateSelectedTab(BottomNavHelper.TAB_PROFILE);
+
+
+        } else if (BottomNavHelper.TAB_NOTIFICATIONS.equals(tab)) {
+
+            showFragment(new NotificationFragment());
+            updateSelectedTab(null);
+
         } else {
+
             showHomeContent();
-            updateSelectedTab("home");
+            updateSelectedTab(BottomNavHelper.TAB_HOME);
         }
+    }
+    public void openNotificationDetail(String notificationId) {
+
+        if (notificationId == null || notificationId.isEmpty()) {
+            return;
+        }
+
+        showFragment(
+                NotificationDetailFragment.newInstance(
+                        notificationId
+                )
+        );
+
+        updateSelectedTab(null);
+    }
+    public void openAppearanceSettings() {
+
+        showFragment(new SettingsFragment());
+
+        updateSelectedTab(BottomNavHelper.TAB_PROFILE);
     }
     @Override
     protected void onNewIntent(Intent intent) {
@@ -819,6 +1008,91 @@ public class HomeActivity extends AppCompatActivity implements SensorEventListen
         );
     }
 
+    public void openRequestDetail(String requestId) {
+
+        openRequestDetail(
+                requestId,
+                "requests",
+                null
+        );
+    }
+
+    public void openCancelledRequests() {
+
+        showFragment(
+                MyRequestsFragment.newInstance(3)
+        );
+
+        updateSelectedTab(
+                BottomNavHelper.TAB_REQUESTS
+        );
+    }
+
+    public void openRequestDetail(
+            String requestId,
+            String source,
+            String notificationId) {
+
+        if (requestId == null || requestId.isEmpty()) {
+            return;
+        }
+
+        showFragment(
+                RequestDetailFragment.newInstance(
+                        requestId,
+                        source,
+                        notificationId
+                )
+        );
+
+        updateSelectedTab(
+                "notification".equals(source)
+                        ? null
+                        : BottomNavHelper.TAB_REQUESTS
+        );
+    }
+    public void openReceivedRequests() {
+
+        showFragment(
+                new ReceivedRequestsFragment()
+        );
+
+        updateSelectedTab(
+                BottomNavHelper.TAB_REQUESTS
+        );
+    }
+    private void setupBackNavigation() {
+
+        getOnBackPressedDispatcher().addCallback(
+                this,
+                new OnBackPressedCallback(true) {
+
+                    @Override
+                    public void handleOnBackPressed() {
+
+                        Fragment currentFragment =
+                                getSupportFragmentManager()
+                                        .findFragmentById(
+                                                R.id.fragmentContainer
+                                        );
+
+                        if (currentFragment != null) {
+
+                            openTab(BottomNavHelper.TAB_HOME);
+
+                        } else {
+
+                            setEnabled(false);
+
+                            getOnBackPressedDispatcher()
+                                    .onBackPressed();
+
+                            setEnabled(true);
+                        }
+                    }
+                }
+        );
+    }
     @Override
     protected void onDestroy() {
 

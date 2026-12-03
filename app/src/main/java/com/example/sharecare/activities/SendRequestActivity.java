@@ -245,6 +245,7 @@ public class SendRequestActivity extends AppCompatActivity {
         return null;
     }
 
+
     private void sendRequest() {
 
         btnSendRequest.setEnabled(false);
@@ -254,25 +255,53 @@ public class SendRequestActivity extends AppCompatActivity {
                 .trim();
 
         if (FirebaseAuth.getInstance().getCurrentUser() == null) {
+
             sendDemoRequest(message);
+
             return;
         }
 
         repository.sendRequest(productId, message)
                 .addOnSuccessListener(unused -> {
-                    showSystemNotification(
-                            "Đã gửi yêu cầu nhận",
-                            "Yêu cầu nhận " + tvProductName.getText().toString() + " đã được gửi."
-                    );
-                    openSentScreen(
-                            tvProductName.getText().toString()
-                    );
+
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+
+                    String productName =
+                            tvProductName.getText().toString();
+
+                    try {
+
+                        showSystemNotification(
+                                "Đã gửi yêu cầu nhận",
+                                "Yêu cầu nhận "
+                                        + productName
+                                        + " đã được gửi."
+                        );
+
+                    } catch (Exception e) {
+
+                        android.util.Log.e(
+                                "SendRequestActivity",
+                                "Lỗi hiển thị thông báo hệ thống",
+                                e
+                        );
+                    }
+
+                    openSentScreen(productName);
                 })
                 .addOnFailureListener(e -> {
 
-                    Toast.makeText(this,
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+
+                    Toast.makeText(
+                            this,
                             e.getMessage(),
-                            Toast.LENGTH_LONG).show();
+                            Toast.LENGTH_LONG
+                    ).show();
 
                     btnSendRequest.setEnabled(true);
                 });

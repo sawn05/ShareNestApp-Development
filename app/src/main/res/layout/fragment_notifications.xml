@@ -8,58 +8,34 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="58dp"
-        android:background="@color/surface"
-        android:elevation="1dp"
+        android:layout_height="56dp"
         android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="8dp">
+        android:paddingHorizontal="16dp"
+        android:background="@color/brand_green_dark">
 
-        <ImageButton
+        <ImageView
             android:id="@+id/btnBack"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/back"
-            android:padding="10dp"
-            android:src="@drawable/ic_arrow_back" />
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="9dp"
+            android:src="@drawable/back"
+            app:tint="@color/white"
+            android:contentDescription="Quay lại"
+            android:clickable="true"
+            android:focusable="true" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:fontFamily="sans-serif-medium"
-            android:text="@string/received_requests_title"
-            android:textColor="@color/text_primary"
-            android:textSize="20sp" />
+            android:layout_marginStart="4dp"
+            android:text="Thông báo"
+            android:textStyle="bold"
+            android:textSize="19sp"
+            android:textColor="@color/white" />
 
-        <include layout="@layout/view_notification_button" />
+
     </LinearLayout>
-
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/tabStatus"
-        style="@style/Widget.ShareCare.TabLayout"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:background="@color/surface"
-        app:tabIndicatorFullWidth="false"
-        app:tabRippleColor="@null">
-
-        <com.google.android.material.tabs.TabItem
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/status_pending" />
-
-        <com.google.android.material.tabs.TabItem
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/status_accepted" />
-
-        <com.google.android.material.tabs.TabItem
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/status_rejected" />
-    </com.google.android.material.tabs.TabLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -67,11 +43,13 @@
         android:layout_weight="1">
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvReceivedRequests"
+            android:id="@+id/rvNotifications"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:padding="16dp" />
+            android:paddingHorizontal="16dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp" />
 
         <LinearLayout
             android:id="@+id/layoutEmpty"
@@ -87,7 +65,7 @@
                 android:layout_height="56dp"
                 android:alpha="0.6"
                 android:contentDescription="@null"
-                android:src="@drawable/ic_inbox"
+                android:src="@drawable/ic_notifications"
                 app:tint="@color/brand_green" />
 
             <TextView
@@ -95,7 +73,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:fontFamily="sans-serif-medium"
-                android:text="@string/empty_received_requests"
+                android:text="@string/empty_notifications"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp" />
 
@@ -104,11 +82,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:gravity="center"
-                android:text="@string/empty_received_requests_hint"
+                android:text="@string/empty_notifications_hint"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
         </LinearLayout>
+
     </FrameLayout>
 
-    <include layout="@layout/view_bottom_nav" />
+
 </LinearLayout>

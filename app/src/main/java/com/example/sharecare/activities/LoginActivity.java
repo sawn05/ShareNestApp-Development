@@ -1,8 +1,8 @@
+
 package com.example.sharecare.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -19,45 +19,142 @@ public class LoginActivity extends AppCompatActivity {
 
     private EditText edtEmail;
     private EditText edtPassword;
+    private Button btnLogin;
+
+    private boolean loggingIn = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
+
+        // Nếu đã đăng nhập thì chuyển thẳng vào Home
+        if (AuthSession.isSignedIn()) {
+
+            openHome();
+
+            return;
+        }
+
         setContentView(R.layout.activity_login);
 
         edtEmail = findViewById(R.id.edtEmail);
         edtPassword = findViewById(R.id.edtPassword);
 
+        btnLogin = findViewById(R.id.btnLogin);
+
         ImageButton btnTogglePassword =
                 findViewById(R.id.btnTogglePassword);
-        PasswordVisibilityHelper.attach(edtPassword, btnTogglePassword);
 
-        Button btnLogin = findViewById(R.id.btnLogin);
-        TextView tvRegister = findViewById(R.id.tvRegister);
+        TextView tvRegister =
+                findViewById(R.id.tvRegister);
 
-        btnLogin.setOnClickListener(v -> {
-            String email = edtEmail.getText().toString().trim();
-            String password = edtPassword.getText().toString().trim();
+        PasswordVisibilityHelper.attach(
+                edtPassword,
+                btnTogglePassword
+        );
 
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(LoginActivity.this, "Vui lòng nhập email và mật khẩu", Toast.LENGTH_SHORT).show();
-                return;
-            }
+        // Hiển thị email đã lưu nếu có
+        String savedEmail =
+                AuthSession.getSessionEmail(this);
 
-            AuthSession.signInWithEmail(email, password, success -> {
+        if (savedEmail != null) {
+            edtEmail.setText(savedEmail);
+        }
 
-                if (success) {
-                    AuthSession.saveSession(LoginActivity.this, email);
-                    startActivity(new Intent(LoginActivity.this, HomeActivity.class));
-                    finish();
-                } else {
-                    Toast.makeText(LoginActivity.this, "Sai email hoặc mật khẩu", Toast.LENGTH_SHORT).show();
-                }
-            });
-        });
+        // Xử lý nút đăng nhập
+        btnLogin.setOnClickListener(v -> login());
 
+        // Chuyển sang màn hình đăng ký
         tvRegister.setOnClickListener(v -> {
-            startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
+
+            Intent intent = new Intent(
+                    LoginActivity.this,
+                    RegisterActivity.class
+            );
+
+            startActivity(intent);
         });
+    }
+
+    private void login() {
+
+        if (loggingIn) {
+            return;
+        }
+
+        String email =
+                edtEmail.getText().toString().trim();
+
+        String password =
+                edtPassword.getText().toString();
+
+        if (email.isEmpty() || password.isEmpty()) {
+
+            Toast.makeText(
+                    this,
+                    "Vui lòng nhập email và mật khẩu",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            return;
+        }
+
+        loggingIn = true;
+
+        btnLogin.setEnabled(false);
+        btnLogin.setText("Đang đăng nhập...");
+
+        AuthSession.signInWithEmail(
+                email,
+                password,
+                success -> {
+
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+
+                    loggingIn = false;
+
+                    btnLogin.setEnabled(true);
+                    btnLogin.setText("Đăng nhập");
+
+                    if (success) {
+
+                        AuthSession.saveSession(
+                                LoginActivity.this,
+                                email
+                        );
+
+                        openHome();
+
+                    } else {
+
+                        Toast.makeText(
+                                LoginActivity.this,
+                                "Đăng nhập thất bại. Vui lòng kiểm tra email, mật khẩu hoặc kết nối mạng.",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                }
+        );
+    }
+
+    // Chuyển vào trang chủ
+    private void openHome() {
+
+        Intent intent = new Intent(
+                LoginActivity.this,
+                HomeActivity.class
+        );
+
+        intent.setFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_CLEAR_TASK
+        );
+
+        startActivity(intent);
+
+        finish();
     }
 }

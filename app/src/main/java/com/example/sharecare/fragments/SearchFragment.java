@@ -26,10 +26,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.sharecare.R;
+import com.example.sharecare.activities.HomeActivity;
 import com.example.sharecare.activities.ProductDetailActivity;
 import com.example.sharecare.activities.SelectLocationActivity;
 import com.example.sharecare.adapters.SearchProductAdapter;
 import com.example.sharecare.models.SharenestProduct;
+import com.example.sharecare.utils.BottomNavHelper;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
@@ -260,7 +262,22 @@ public class SearchFragment extends Fragment {
     }
 
     private void setupOtherButtons(View view) {
+
+        // Icon Back - quay về Home
+        ImageView btnBack = view.findViewById(R.id.btnBack);
+
+        if (btnBack != null) {
+            btnBack.setOnClickListener(v -> {
+                if (getActivity() instanceof HomeActivity) {
+                    ((HomeActivity) getActivity())
+                            .openTab(BottomNavHelper.TAB_HOME);
+                }
+            });
+        }
+
+        // Icon bộ lọc
         ImageView btnFilter = view.findViewById(R.id.btnFilter);
+
         if (btnFilter != null) {
             btnFilter.setOnClickListener(v ->
                     Toast.makeText(

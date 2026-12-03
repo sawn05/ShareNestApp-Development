@@ -31,7 +31,7 @@
             android:textStyle="bold"
             android:textSize="21sp" />
 
-        <include layout="@layout/view_notification_button" />
+
     </LinearLayout>
 
     <!-- Ô tìm kiếm địa chỉ -->
@@ -162,5 +162,5 @@
 
     </LinearLayout>
 
-    <include layout="@layout/view_bottom_nav" />
+
 </LinearLayout>

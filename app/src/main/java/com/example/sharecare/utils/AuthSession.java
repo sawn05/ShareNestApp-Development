@@ -1,11 +1,11 @@
+
 package com.example.sharecare.utils;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 public final class AuthSession {
 
@@ -19,71 +19,114 @@ public final class AuthSession {
     private AuthSession() {
     }
 
-    public static synchronized void ensureSignedIn(Context context, Callback callback) {
+    // Kiểm tra phiên đăng nhập hiện tại
+    public static synchronized void ensureSignedIn(
+            Context context,
+            Callback callback) {
 
-        FirebaseAuth auth = FirebaseAuth.getInstance();
-
-        if (auth.getCurrentUser() != null) {
-            if (callback != null) {
-                callback.onReady(true);
-            }
-            return;
-        }
-
-        String email = getSessionEmail(context);
-        if (email != null) {
-            signInWithEmail(email, "123456", callback);
-        } else {
-            auth.signInAnonymously().addOnCompleteListener(task -> {
-                if (callback != null) {
-                    callback.onReady(task.isSuccessful());
-                }
-            });
+        if (callback != null) {
+            callback.onReady(isSignedIn());
         }
     }
 
-    public static void signInWithEmail(String email, String password, Callback callback) {
+    // Đăng nhập bằng email và mật khẩu
+    public static void signInWithEmail(
+            String email,
+            String password,
+            Callback callback) {
 
         FirebaseAuth auth = FirebaseAuth.getInstance();
 
         auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(task -> {
 
-                    if (task.isSuccessful()) {
-                        if (callback != null) {
-                            callback.onReady(true);
-                        }
-                        return;
+                    if (callback != null) {
+                        callback.onReady(task.isSuccessful());
                     }
-
-                    auth.createUserWithEmailAndPassword(email, password)
-                            .addOnCompleteListener(createTask -> {
-                                if (callback != null) {
-                                    callback.onReady(createTask.isSuccessful());
-                                }
-                            });
                 });
     }
 
+    // Kiểm tra người dùng đã đăng nhập
     public static boolean isSignedIn() {
-        return FirebaseAuth.getInstance().getCurrentUser() != null;
+
+        FirebaseUser user = FirebaseAuth
+                .getInstance()
+                .getCurrentUser();
+
+        return user != null && !user.isAnonymous();
     }
 
-    public static void saveSession(Context context, String email) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        prefs.edit().putString(KEY_EMAIL, email).apply();
+    // Lấy UID của người dùng hiện tại
+    public static String getCurrentUserId() {
+
+        FirebaseUser user = FirebaseAuth
+                .getInstance()
+                .getCurrentUser();
+
+        return user == null || user.isAnonymous()
+                ? null
+                : user.getUid();
     }
 
+    // Lưu email người dùng
+    public static void saveSession(
+            Context context,
+            String email) {
+
+        if (context == null) {
+            return;
+        }
+
+        SharedPreferences prefs =
+                context.getSharedPreferences(
+                        PREFS,
+                        Context.MODE_PRIVATE
+                );
+
+        prefs.edit()
+                .putString(KEY_EMAIL, email)
+                .apply();
+    }
+
+    // Lấy email đã lưu
     public static String getSessionEmail(Context context) {
+
         if (context == null) {
             return null;
         }
-        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+
+        SharedPreferences prefs =
+                context.getSharedPreferences(
+                        PREFS,
+                        Context.MODE_PRIVATE
+                );
+
         return prefs.getString(KEY_EMAIL, null);
     }
 
+    // Xóa thông tin phiên lưu cục bộ
     public static void clearSession(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        prefs.edit().remove(KEY_EMAIL).apply();
+
+        if (context == null) {
+            return;
+        }
+
+        SharedPreferences prefs =
+                context.getSharedPreferences(
+                        PREFS,
+                        Context.MODE_PRIVATE
+                );
+
+        prefs.edit()
+                .remove(KEY_EMAIL)
+                .apply();
+    }
+
+    // Đăng xuất khỏi ứng dụng
+    public static void signOut(Context context) {
+
+        FirebaseAuth.getInstance().signOut();
+
+        clearSession(context);
     }
 }

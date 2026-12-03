@@ -67,7 +67,7 @@
                         android:textColor="@color/ink"/>
                 </LinearLayout>
 
-                <include layout="@layout/view_notification_button" />
+                <include layout="@layout/view_notification_button_black" />
 
             </LinearLayout>
 

@@ -21,6 +21,7 @@ import com.example.sharecare.activities.EditProductActivity;
 import com.example.sharecare.adapters.MyPostsAdapter;
 import com.example.sharecare.models.SharenestProduct;
 import com.example.sharecare.repositories.RequestRepository;
+import com.example.sharecare.utils.BottomNavHelper;
 import com.example.sharecare.utils.SystemNotificationHelper;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -150,7 +151,7 @@ public class MyPostsFragment extends Fragment {
                         .performClick();
             });
         }
-
+        BottomNavHelper.attachNotifications(this);
         selectStatus("AVAILABLE");
 
         listenToMyPosts();
