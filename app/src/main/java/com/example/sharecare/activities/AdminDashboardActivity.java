@@ -2,10 +2,12 @@ package com.example.sharecare.activities;
 
 import android.app.Dialog;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -370,14 +372,10 @@ public class AdminDashboardActivity extends AppCompatActivity {
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setContentView(R.layout.dialog_confirm_delete);
 
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        }
-
         TextView tvDialogTitle = dialog.findViewById(R.id.tvDialogTitle);
         TextView tvDialogMessage = dialog.findViewById(R.id.tvDialogMessage);
         Button btnCancel = dialog.findViewById(R.id.btnCancel);
-        Button btnConfirm = dialog.findViewById(R.id.btnConfirm);
+        com.google.android.material.button.MaterialButton btnConfirm = dialog.findViewById(R.id.btnConfirm);
 
         tvDialogTitle.setText("Xác nhận xóa");
         tvDialogMessage.setText("Bạn có chắc chắn muốn xóa bài đăng này không? Hành động này không thể khôi phục.");
@@ -390,6 +388,11 @@ public class AdminDashboardActivity extends AppCompatActivity {
         });
 
         dialog.show();
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            int width = (int) (getResources().getDisplayMetrics().widthPixels * 0.88);
+            dialog.getWindow().setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
     }
 
     // Confirmation Dialog for Restore Post ("Hiển thị")
@@ -398,15 +401,11 @@ public class AdminDashboardActivity extends AppCompatActivity {
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setContentView(R.layout.dialog_confirm_delete);
 
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        }
-
         ImageView imgWarning = dialog.findViewById(R.id.imgWarning);
         TextView tvDialogTitle = dialog.findViewById(R.id.tvDialogTitle);
         TextView tvDialogMessage = dialog.findViewById(R.id.tvDialogMessage);
         Button btnCancel = dialog.findViewById(R.id.btnCancel);
-        Button btnConfirm = dialog.findViewById(R.id.btnConfirm);
+        com.google.android.material.button.MaterialButton btnConfirm = dialog.findViewById(R.id.btnConfirm);
 
         imgWarning.setImageResource(R.drawable.ic_check_circle);
         imgWarning.setColorFilter(Color.parseColor("#2563EB"));
@@ -415,8 +414,8 @@ public class AdminDashboardActivity extends AppCompatActivity {
         tvDialogMessage.setText("Bạn có muốn hiển thị lại bài đăng này trên trang chủ không?");
 
         btnConfirm.setText("Hiển thị");
-        btnConfirm.setBackgroundResource(R.drawable.bg_btn_blue_soft);
-        btnConfirm.setTextColor(Color.parseColor("#2563EB"));
+        btnConfirm.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#2563EB")));
+        btnConfirm.setTextColor(Color.WHITE);
 
         btnCancel.setOnClickListener(v -> dialog.dismiss());
 
@@ -426,6 +425,11 @@ public class AdminDashboardActivity extends AppCompatActivity {
         });
 
         dialog.show();
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            int width = (int) (getResources().getDisplayMetrics().widthPixels * 0.88);
+            dialog.getWindow().setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
     }
 
     private void updatePostStatusInFirestore(SharenestProduct product, String newStatus) {
