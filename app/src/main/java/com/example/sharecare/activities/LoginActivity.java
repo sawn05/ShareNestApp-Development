@@ -14,6 +14,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.sharecare.R;
 import com.example.sharecare.utils.AuthSession;
 import com.example.sharecare.utils.PasswordVisibilityHelper;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -28,10 +31,10 @@ public class LoginActivity extends AppCompatActivity {
 
         super.onCreate(savedInstanceState);
 
-        // Nếu đã đăng nhập thì chuyển thẳng vào Home
+        // Nếu đã đăng nhập thì kiểm tra role trước khi mở màn hình tương ứng
         if (AuthSession.isSignedIn()) {
 
-            openHome();
+            checkRoleAndNavigate();
 
             return;
         }
@@ -126,7 +129,7 @@ public class LoginActivity extends AppCompatActivity {
                                 email
                         );
 
-                        openHome();
+                        checkRoleAndNavigate();
 
                     } else {
 
@@ -138,6 +141,55 @@ public class LoginActivity extends AppCompatActivity {
                     }
                 }
         );
+    }
+
+    private void checkRoleAndNavigate() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || user.isAnonymous()) {
+            openHome();
+            return;
+        }
+
+        FirebaseFirestore.getInstance()
+                .collection("users")
+                .document(user.getUid())
+                .get()
+                .addOnSuccessListener(document -> {
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+
+                    if (document.exists()) {
+                        String role = document.getString("role");
+                        if ("ADMIN".equalsIgnoreCase(role)) {
+                            openAdminDashboard();
+                            return;
+                        }
+                    }
+
+                    openHome();
+                })
+                .addOnFailureListener(e -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        openHome();
+                    }
+                });
+    }
+
+    private void openAdminDashboard() {
+        Intent intent = new Intent(
+                LoginActivity.this,
+                AdminDashboardActivity.class
+        );
+
+        intent.setFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_CLEAR_TASK
+        );
+
+        startActivity(intent);
+
+        finish();
     }
 
     // Chuyển vào trang chủ

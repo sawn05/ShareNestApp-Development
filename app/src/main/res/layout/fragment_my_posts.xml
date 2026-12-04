@@ -17,13 +17,13 @@
         android:paddingEnd="18dp"
         android:background="@color/brand_green_dark">
 
-        <ImageView
-            android:id="@+id/btnBack"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/back"
-            app:tint="@color/white"
-            android:contentDescription="Quay lại" />
+<!--        <ImageView-->
+<!--            android:id="@+id/btnBack"-->
+<!--            android:layout_width="24dp"-->
+<!--            android:layout_height="24dp"-->
+<!--            android:src="@drawable/back"-->
+<!--            app:tint="@color/white"-->
+<!--            android:contentDescription="Quay lại" />-->
 
         <TextView
             android:layout_width="0dp"

@@ -53,6 +53,17 @@ public class AccountInfoActivity extends AppCompatActivity {
 
         btnBack.setOnClickListener(v -> finish());
 
+        View btnSettings = findViewById(R.id.btnSettings);
+        if (btnSettings != null) {
+            btnSettings.setOnClickListener(v -> {
+                Intent intent = new Intent(
+                        AccountInfoActivity.this,
+                        ChangePasswordActivity.class
+                );
+                startActivity(intent);
+            });
+        }
+
         btnChangePassword.setOnClickListener(v -> {
 
             Intent intent = new Intent(
