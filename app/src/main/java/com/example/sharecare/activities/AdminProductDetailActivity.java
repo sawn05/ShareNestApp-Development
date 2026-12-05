@@ -238,16 +238,21 @@ public class AdminProductDetailActivity extends AppCompatActivity {
     }
 
     private void deletePostFromFirestore() {
-        if (currentProduct == null) return;
+        if (currentProduct == null || currentProduct.id == null) return;
 
-        Map<String, Object> updates = new HashMap<>();
-        updates.put("isDeleted", true);
-        updates.put("status", "HIDDEN");
+        String id = currentProduct.id;
 
         db.collection("products")
-                .document(currentProduct.id)
-                .update(updates)
-                .addOnCompleteListener(task -> {
+                .document(id)
+                .delete()
+                .addOnSuccessListener(aVoid -> {
+                    DemoStore.get().deleteProduct(id);
+                    Toast.makeText(AdminProductDetailActivity.this, "Đã xóa bài đăng thành công", Toast.LENGTH_SHORT).show();
+                    finish();
+                })
+                .addOnFailureListener(e -> {
+                    db.collection("products").document(id).update("isDeleted", true, "status", "HIDDEN");
+                    DemoStore.get().deleteProduct(id);
                     Toast.makeText(AdminProductDetailActivity.this, "Đã xóa bài đăng thành công", Toast.LENGTH_SHORT).show();
                     finish();
                 });

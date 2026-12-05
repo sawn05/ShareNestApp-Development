@@ -287,6 +287,9 @@ public class AdminDashboardActivity extends AppCompatActivity {
     }
 
     private SharenestProduct parseProductFromDoc(DocumentSnapshot doc) {
+        if (Boolean.TRUE.equals(doc.getBoolean("isDeleted"))) {
+            return null;
+        }
         SharenestProduct p = new SharenestProduct();
         p.id = doc.getId();
         p.name = doc.getString("name");
@@ -384,7 +387,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
 
         btnConfirm.setOnClickListener(v -> {
             dialog.dismiss();
-            updatePostStatusInFirestore(product, "HIDDEN");
+            deletePostFromFirestore(product);
         });
 
         dialog.show();
@@ -430,6 +433,31 @@ public class AdminDashboardActivity extends AppCompatActivity {
             int width = (int) (getResources().getDisplayMetrics().widthPixels * 0.88);
             dialog.getWindow().setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
+    }
+
+    private void deletePostFromFirestore(SharenestProduct product) {
+        if (product == null || product.id == null) return;
+
+        String id = product.id;
+
+        db.collection("products")
+                .document(id)
+                .delete()
+                .addOnSuccessListener(aVoid -> {
+                    DemoStore.get().deleteProduct(id);
+                    allPostsList.removeIf(p -> p.id != null && p.id.equals(id));
+                    updateDashboardStats();
+                    renderPosts();
+                    Toast.makeText(AdminDashboardActivity.this, "Đã xóa bài đăng thành công", Toast.LENGTH_SHORT).show();
+                })
+                .addOnFailureListener(e -> {
+                    db.collection("products").document(id).update("isDeleted", true, "status", "HIDDEN");
+                    DemoStore.get().deleteProduct(id);
+                    allPostsList.removeIf(p -> p.id != null && p.id.equals(id));
+                    updateDashboardStats();
+                    renderPosts();
+                    Toast.makeText(AdminDashboardActivity.this, "Đã xóa bài đăng thành công", Toast.LENGTH_SHORT).show();
+                });
     }
 
     private void updatePostStatusInFirestore(SharenestProduct product, String newStatus) {
