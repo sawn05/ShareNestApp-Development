@@ -99,6 +99,18 @@ public class ProfileFragment extends Fragment {
     // Xử lý sự kiện
     private void setupInteractions(View view) {
 
+        // Icon Gear Settings - Mở sửa thông tin tài khoản
+        View btnSettings = view.findViewById(R.id.btnSettings);
+        if (btnSettings != null) {
+            btnSettings.setOnClickListener(v -> {
+                Intent intent = new Intent(
+                        requireContext(),
+                        AccountInfoActivity.class
+                );
+                startActivity(intent);
+            });
+        }
+
         // Icon Back - quay về Home
         View btnBack = view.findViewById(R.id.btnBack);
 

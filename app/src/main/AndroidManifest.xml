@@ -93,6 +93,16 @@
             android:theme="@style/Theme.ShareCare.Screen"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".activities.AdminDashboardActivity"
+            android:exported="false"
+            android:theme="@style/Theme.ShareCare.Screen"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activities.AdminProductDetailActivity"
+            android:exported="false"
+            android:theme="@style/Theme.ShareCare.Screen"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".activities.ChangePasswordActivity"
             android:exported="false"
             android:theme="@style/Theme.ShareCare.Screen"

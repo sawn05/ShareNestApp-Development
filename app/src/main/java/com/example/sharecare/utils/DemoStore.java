@@ -54,6 +54,11 @@ public final class DemoStore {
         return null;
     }
 
+    public void deleteProduct(String productId) {
+        if (productId == null) return;
+        products.removeIf(p -> productId.equals(p.getId()));
+    }
+
     public List<Request> getMyRequests() {
         return filterRequests(true);
     }

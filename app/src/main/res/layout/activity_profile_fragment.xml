@@ -15,7 +15,7 @@
         android:paddingHorizontal="16dp"
         android:background="@color/brand_green_dark">
 
-        <ImageView
+        <!--<ImageView
             android:id="@+id/btnBack"
             android:layout_width="40dp"
             android:layout_height="40dp"
@@ -24,7 +24,7 @@
             app:tint="@color/white"
             android:contentDescription="Quay lại"
             android:clickable="true"
-            android:focusable="true" />
+            android:focusable="true" />-->
 
         <TextView
             android:layout_width="0dp"
@@ -37,6 +37,20 @@
             android:textColor="@color/white" />
 
         <include layout="@layout/view_notification_button" />
+
+<!--        <ImageView-->
+<!--            android:id="@+id/btnSettings"-->
+<!--            android:layout_width="35dp"-->
+<!--            android:layout_height="35dp"-->
+<!--            android:layout_marginStart="8dp"-->
+<!--            android:background="?attr/selectableItemBackgroundBorderless"-->
+<!--            android:clickable="true"-->
+<!--            android:contentDescription="Sửa thông tin tài khoản"-->
+<!--            android:focusable="true"-->
+<!--            android:padding="6dp"-->
+<!--            android:scaleType="fitCenter"-->
+<!--            android:src="@drawable/ic_settings"-->
+<!--            app:tint="@color/white" />-->
 
     </LinearLayout>
 
