@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- ShareCare colors -->
+    <color name="page_bg">#F7FAF8</color>
+    <color name="header_bg">#247B53</color>
+    <color name="green">#21845A</color>
+    <color name="green_dark">#155D42</color>
+    <color name="ink">#23342B</color>
+    <color name="muted">#7C8A82</color>
+    <color name="light_green">#E8F5EC</color>
+
+    <color name="brand_green">#239E70</color>
+    <color name="brand_green_dark">#1B7D59</color>
+    <color name="brand_green_light">#E7F5EF</color>
+
+    <color name="screen_bg">#F6F8F7</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#1F2937</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="text_hint">#9CA3AF</color>
+    <color name="stroke_soft">#E5E8E6</color>
+
+    <color name="chip_pending_bg">#FFF4E5</color>
+    <color name="chip_pending_text">#B26A00</color>
+    <color name="chip_accepted_bg">#E7F5EF</color>
+    <color name="chip_accepted_text">#1B7D59</color>
+    <color name="chip_rejected_bg">#FDECEC</color>
+    <color name="chip_rejected_text">#C0392B</color>
+    <color name="chip_info_bg">#E8F1FD</color>
+    <color name="chip_info_text">#2563EB</color>
+    <color name="chip_neutral_bg">#F1F4F2</color>
+
+    <color name="danger_red">#D9534F</color>
+    <color name="overlay_scrim">#0F000000</color>
+    <color name="color_gray_light">#F0F0F0</color>
+
+    <color name="appearance_card">#FFFFFF</color>
+    <color name="appearance_card_selected">#E8F0EA</color>
+    <color name="appearance_border">#DCE5DF</color>
+    <color name="appearance_accent">#2F6B4F</color>
+    <color name="appearance_gauge_active">#2F6B4F</color>
+    <color name="appearance_gauge_inactive">#E3E9E5</color>
+    <color name="appearance_warning_bg">#FFF4E5</color>
+    <color name="appearance_warning_text">#8A5A00</color>
+
+    <color name="nav_background">#FFFFFF</color>
+    <color name="nav_selected_bg">#E8F0EA</color>
+    <color name="nav_selected_fg">#2F6B4F</color>
+    <color name="nav_unselected_fg">#718079</color>
+    <color name="nav_add_bg">#2E3330</color>
+    <color name="nav_add_label">#247B53</color>
+    <color name="nav_add_button_bg">#247B53</color>
+
+    <!-- ShareNestApp colors -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+
+    <color name="posts_green">#247B53</color>
+    <color name="posts_muted">#9B4A3D</color>
+</resources>

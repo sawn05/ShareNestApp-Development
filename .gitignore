@@ -1,3 +1,25 @@
+*.iml
+.gradle/
+.idea/
+.kotlin/
+local.properties
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+.DS_Store
+
+*.png
+*.jpg
+
+# Signing and secrets
+*.jks
+*.keystore
+*.p12
+*.pfx
+.env
+serviceAccountKey.json
+
 # --- .NET Ignore ---
 **/.vs/
 ShareNestAPI/**/bin/
