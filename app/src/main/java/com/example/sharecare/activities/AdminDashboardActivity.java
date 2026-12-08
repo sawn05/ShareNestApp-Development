@@ -154,6 +154,15 @@ public class AdminDashboardActivity extends AppCompatActivity {
             showManagePostsScreen("ALL");
         });
 
+        TextView menuActivityLogs = findViewById(R.id.menuActivityLogs);
+        if (menuActivityLogs != null) {
+            menuActivityLogs.setOnClickListener(v -> {
+                drawerLayout.closeDrawer(GravityCompat.START);
+                Intent intent = new Intent(AdminDashboardActivity.this, UserActivityLogActivity.class);
+                startActivity(intent);
+            });
+        }
+
         menuUserHome.setOnClickListener(v -> {
             drawerLayout.closeDrawer(GravityCompat.START);
             Intent intent = new Intent(AdminDashboardActivity.this, HomeActivity.class);

@@ -18,6 +18,7 @@ import com.example.sharecare.R;
 import com.example.sharecare.activities.AccountInfoActivity;
 import com.example.sharecare.activities.HomeActivity;
 import com.example.sharecare.activities.LoginActivity;
+import com.example.sharecare.activities.UserActivityLogActivity;
 import com.example.sharecare.utils.AuthSession;
 
 import com.example.sharecare.utils.BottomNavHelper;
@@ -145,6 +146,18 @@ public class ProfileFragment extends Fragment {
                 homeActivity.openAppearanceSettings();
             }
         });
+
+        // Nhật ký
+        View btnActivityLog = view.findViewById(R.id.btnActivityLog);
+        if (btnActivityLog != null) {
+            btnActivityLog.setOnClickListener(v -> {
+                Intent intent = new Intent(
+                        requireContext(),
+                        UserActivityLogActivity.class
+                );
+                startActivity(intent);
+            });
+        }
 
         // Đăng xuất
         btnLogout.setOnClickListener(v ->
